@@ -1048,7 +1048,7 @@ a {
   position: relative;
 }
 
-.portrait { height: 250px; }
+.portrait { aspect-ratio: 4 / 3; height: auto; }
 
 .explore-img-col img {
   width: 100%;
@@ -1100,7 +1100,7 @@ a {
 
 .landscape-img-box {
   position: relative;
-  height: 180px;
+  aspect-ratio: 4 / 3;
   border-radius: 24px;
   overflow: hidden;
 }
@@ -1130,23 +1130,28 @@ a {
   color: var(--text-light);
   line-height: 1.4;
   padding: 0 5px;
-  text-align: justify;
+  text-align: left;
 }
 
+/* Explore: images keep a 4:3 shape at every width instead of fixed heights */
+.explore-grid { align-items: start; }
 @media (max-width: 1024px) {
   .explore-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
   }
-  .portrait {
-    height: 180px;
-  }
-  .landscape-img-box {
-    height: 140px;
+  .explore-text-col {
+    grid-column: 1 / -1;
+    padding-right: 0;
   }
   .landscape-desc {
-    font-size: 0.75rem;
-    line-height: 1.35;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 640px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
   }
 }
 
