@@ -1,0 +1,44 @@
+name: Deploy to timbercubes.com (cPanel)
+
+# For now this runs only when started by hand (Actions tab -> Run workflow).
+# After the first successful deploy, a "push" trigger will be added so every
+# change on main goes live automatically.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Upload to cPanel (public_html)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          # The FTP account's home folder is already public_html
+          server-dir: ./
+          # Only ever removes files this workflow uploaded itself; never wipes the folder
+          dangerous-clean-slate: false
