@@ -4,6 +4,8 @@ name: Deploy to timbercubes.com (cPanel)
 # After the first successful deploy, a "push" trigger will be added so every
 # change on main goes live automatically.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
